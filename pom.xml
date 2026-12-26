@@ -12,6 +12,12 @@
   <packaging>bundle</packaging>
   <name>Security menu</name>
   <description>Groups the screens of the security modules under one entry of the Jahia administration.</description>
+  <scm>
+    <connection>scm:git:git@github.com:Jahia/security-menu.git</connection>
+    <developerConnection>scm:git:git@github.com:Jahia/security-menu.git</developerConnection>
+    <url>https://github.com/Jahia/security-menu</url>
+    <tag>HEAD</tag>
+  </scm>
   <properties>
     <jahia-module-type>system</jahia-module-type>
     <jahia-deploy-on-site>system</jahia-deploy-on-site>
