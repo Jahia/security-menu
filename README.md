@@ -27,6 +27,7 @@ The entry is under **Administration** > **Server** > **Security**, between **Sys
 
 - The menu shows the installed modules only. A category with no installed module does not appear, and
   the entry **Security** does not appear when none of these modules is installed.
+- The entries of a category are in the alphabetical order of their titles, in the language of the user.
 - A copy keeps the label, the screen and the permission of the original entry, so it gives no new
   access to a screen.
 - Each line of the menu has an icon. A copy keeps the icon of the original entry. When the original

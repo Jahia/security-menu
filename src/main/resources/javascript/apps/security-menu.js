@@ -67,7 +67,10 @@
         registry.add(type, `security-${key}`, {...definition, icon: definition.icon || toIcon(icon), targets});
     };
 
-    const addMenu = ({uiExtender: {registry}, moonstone}) => {
+    // Sorts by the title that the user sees, so the order follows the language of the user.
+    const byTitle = i18n => (a, b) => i18n.t(a.original.label).localeCompare(i18n.t(b.original.label), i18n.language);
+
+    const addMenu = ({uiExtender: {registry}, moonstone, i18n}) => {
         const shell = {registry, toIcon: name => moonstone.toIconComponent(name)};
         const categories = CATEGORIES
             .map(category => ({
@@ -75,6 +78,7 @@
                 sources: category.entries
                     .map(({key, icon}) => ({original: registry.get('adminRoute', key), icon}))
                     .filter(({original}) => original)
+                    .sort(byTitle(i18n))
             }))
             .filter(({sources}) => sources.length > 0);
 

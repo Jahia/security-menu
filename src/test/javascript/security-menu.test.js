@@ -55,8 +55,24 @@ const SOURCES = {
     securityEventLog: 'administration-server-configuration:10'
 };
 
+// The titles that the modules show in English.
+const TITLES = {
+    bruteForceLoginProtection: 'Brute force login protection',
+    'mfa-extensions-settings': 'MFA Community',
+    'jahia-sudo-settings': 'Sudo',
+    sessionManager: 'Sessions',
+    rootLoginNotification: 'Root Login Notification',
+    jcrAccountCreationNotification: 'JCR Account Creation Notification',
+    securityEventLog: 'security event log',
+    clamavFilter: 'ClamAV Filter',
+    'content-integrity': 'Content Integrity',
+    securityUpdates: 'Security updates',
+    hardeningReport: 'Hardening report'
+};
+
 let registry;
 let namespaces;
+let titles;
 
 const addSource = key => registry.add('adminRoute', key, {
     targets: [SOURCES[key]],
@@ -86,11 +102,16 @@ const startWith = async keys => {
 beforeEach(() => {
     registry = new FakeRegistry();
     namespaces = [];
+    titles = TITLES;
     global.window = {
         appShell: {remotes: {}},
         jahia: {
             uiExtender: {registry},
-            i18n: {loadNamespaces: async name => namespaces.push(name)},
+            i18n: {
+                language: 'en',
+                loadNamespaces: async name => namespaces.push(name),
+                t: label => titles[label.split(':')[0]]
+            },
             moonstone: {toIconComponent: name => `icon:${name}`}
         }
     };
@@ -135,17 +156,28 @@ test('adds the Security entry between System and About Jahia', async () => {
     assert.equal(menu.icon, 'icon:Security');
 });
 
-test('groups the entries in three categories', async () => {
+test('groups the entries in three categories, in the alphabetical order of their titles', async () => {
     await startWith(Object.keys(SOURCES));
 
     assert.deepEqual(registry.keysUnder('administration-server-securityMenu'),
         ['securityMenuAccess', 'securityMenuAlerts', 'securityMenuProtection']);
     assert.deepEqual(registry.keysUnder('administration-server-securityMenuAccess'),
-        ['security-bruteForceLoginProtection', 'security-mfa-extensions-settings', 'security-jahia-sudo-settings', 'security-sessionManager']);
+        ['security-bruteForceLoginProtection', 'security-mfa-extensions-settings', 'security-sessionManager', 'security-jahia-sudo-settings']);
     assert.deepEqual(registry.keysUnder('administration-server-securityMenuAlerts'),
-        ['security-rootLoginNotification', 'security-jcrAccountCreationNotification', 'security-securityEventLog']);
+        ['security-jcrAccountCreationNotification', 'security-rootLoginNotification', 'security-securityEventLog']);
     assert.deepEqual(registry.keysUnder('administration-server-securityMenuProtection'),
-        ['security-clamavFilter', 'security-content-integrity', 'security-securityUpdates', 'security-hardeningReport']);
+        ['security-clamavFilter', 'security-content-integrity', 'security-hardeningReport', 'security-securityUpdates']);
+});
+
+test('sorts by the titles of the language of the user', async () => {
+    global.window.jahia.i18n.language = 'fr';
+    titles = {clamavFilter: 'Filtre ClamAV', 'content-integrity': 'Écarts du contenu', securityUpdates: 'Mises à jour', hardeningReport: 'Durcissement'};
+
+    await startWith(Object.keys(titles));
+
+    // As plain text, "É" would come after "M".
+    assert.deepEqual(registry.keysUnder('administration-server-securityMenuProtection'),
+        ['security-hardeningReport', 'security-content-integrity', 'security-clamavFilter', 'security-securityUpdates']);
 });
 
 test('keeps the screen, the label and the permission of the original in the copy', async () => {
