@@ -1,0 +1,17 @@
+# The modules whose administration entries the menu copies, at the versions of the Community
+# Security Pack, with the modules that they need. clamav-filter refuses every upload while no
+# ClamAV answers, and the harness installs the menu with an upload: the stub runs first.
+- executeScript: 'clamav-stub.groovy'
+- installOrUpgradeBundle:
+    - 'mvn:org.jahia.modules/richtext-ckeditor5/1.1.0'
+    - 'mvn:org.jahia.community/brute-force-login-protection/3.1.4'
+    - 'mvn:org.jahia.community/clamav-filter/1.1.1'
+    - 'mvn:org.jahia.community/jcr-account-creation-notification/2.0.3'
+    - 'mvn:org.jahia.community/root-login-notification/2.0.6'
+    - 'mvn:org.jahia.community/security-updates/1.2.0'
+    - 'mvn:org.jahia.community/content-integrity/4.1.3'
+    - 'mvn:org.jahia.modules/user-password-authentication-api/0.2.0'
+    - 'mvn:org.jahia.community/mfa-factors-extensions/0.5.0'
+    - 'mvn:org.jahia.community/jahia-sudo/1.0.0'
+    - 'mvn:org.jahia.community/jahia-session-manager/1.0.0'
+  autoStart: true

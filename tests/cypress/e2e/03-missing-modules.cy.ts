@@ -1,0 +1,31 @@
+import {line, MENU_KEY, openAdministration, openLine, titlesUnder} from '../support/menu';
+
+/** The menu when some of the modules do not run. */
+describe('Security menu: missing modules', () => {
+    const ALERT_MODULES = ['jcr-account-creation-notification/2.0.3', 'root-login-notification/2.0.6'];
+    const UPDATES_MODULE = 'security-updates/1.2.0';
+    const MODULES = [...ALERT_MODULES, UPDATES_MODULE];
+
+    const provision = (operation: 'startBundle' | 'stopBundle') => cy.runProvisioningScript({
+        script: MODULES.map(module => ({[operation]: `org.jahia.community/${module}`}))
+    });
+
+    before(() => {
+        provision('stopBundle');
+    });
+
+    after(() => {
+        provision('startBundle');
+    });
+
+    it('leaves out a stopped module, and a category with no module', () => {
+        cy.login();
+        openAdministration();
+        openLine(MENU_KEY);
+
+        titlesUnder(MENU_KEY).should('deep.equal', ['Access', 'Protection and updates']);
+        line('securityMenuAlerts').should('not.exist');
+        openLine('securityMenuProtection');
+        titlesUnder('securityMenuProtection').should('deep.equal', ['ClamAV Filter', 'Content Integrity']);
+    });
+});

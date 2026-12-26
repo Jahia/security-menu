@@ -1,0 +1,4 @@
+# The default: app-shell 4.1 and every module that the menu knows.
+- addMavenRepository: 'https://devtools.jahia.com/nexus/content/groups/public/@id=Public'
+- include: 'app-shell.yml'
+- include: 'modules.yml'

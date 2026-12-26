@@ -1,0 +1,18 @@
+{
+  "extends": "../tsconfig.json",
+  "include": [
+    "**/*/*.ts",
+    "support/e2e.js"
+  ],
+  "compilerOptions": {
+    "allowSyntheticDefaultImports": true,
+    "noEmit": false,
+    "isolatedModules": false,
+    "types": [
+      "cypress",
+      "@jahia/cypress"
+    ],
+    "target": "es2019",
+    "lib": ["es2021", "dom"]
+  }
+}

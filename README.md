@@ -74,8 +74,54 @@ To add a screen to the menu:
 
 1. Add the key of its administration entry, and the name of a Moonstone icon, to `CATEGORIES` in that
    file.
-2. Add the key to the unit tests.
+2. Add the key to the unit tests, and the entry to `tests/cypress/support/menu.ts`.
 3. Add a row to the table of this document.
+
+## End-to-end tests
+
+The folder `tests/` has a Cypress suite. It starts a new Jahia in Docker, installs the menu and the
+modules that it copies, and opens the administration in a browser.
+
+You need Docker, a Jahia license and the jar of the module:
+
+```bash
+mvn clean install
+cp <your license file> /tmp/license.xml   # or set JAHIA_LICENSE to the license in base64
+cd tests
+./ci.build.sh       # builds the image that runs the tests
+./ci.startup.sh     # starts Jahia, then runs the tests
+docker compose down
+```
+
+A run takes about 7 minutes. The exit code is the result of the tests, and the report is
+`tests/results/reports/report.html`. Run `ci.build.sh` again after a change in `tests/` or in the
+module, because the image contains both.
+
+| Spec | What it checks |
+|---|---|
+| `01-menu` | The place of the menu, the order and the icon of the lines, the original entries, and the screen that each copy opens. |
+| `02-users` | What a user with one permission sees, what a server administrator sees, and the French titles. |
+| `03-missing-modules` | The menu when some of the modules do not run. |
+
+`set-env.sh` lists the settings with their defaults. To change one, set the variable before the call,
+or write it in the file `tests/.env`:
+
+- `MANIFEST=provisioning-manifest-old-shell.yml` keeps `app-shell` 3.4.1, which Jahia 8.2.3.12
+  ships. `jahia-session-manager` does not start with that version, so the suite does not expect its
+  entry.
+- `JAHIA_IMAGE` gives another version of Jahia.
+- `JAHIA_HOST_PORT` and `JAHIA_DEBUG_HOST_PORT` give other ports.
+
+To write a test, keep Jahia running and use the Cypress window:
+
+```bash
+cd tests
+yarn install
+./ci.startup.sh notests    # starts Jahia only
+./env.run.sh notests       # installs the modules
+source ./set-env.sh
+yarn e2e:debug
+```
 
 ## License
 
