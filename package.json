@@ -1,0 +1,15 @@
+{
+  "name": "@jahia/security-menu",
+  "private": true,
+  "description": "Groups the security screens of the Jahia administration in one menu",
+  "author": "Jahia Customer Support Team <support@jahia.com>",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test --experimental-test-coverage src/test/javascript/security-menu.test.js"
+  },
+  "jahia": {
+    "remotes": {
+      "jahia": "javascript/apps/security-menu.js"
+    }
+  }
+}
