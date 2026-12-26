@@ -27,6 +27,8 @@ The entry is under **Administration** > **Server** > **Security**, between **Sys
   the entry **Security** does not appear when none of these modules is installed.
 - A copy keeps the label, the screen and the permission of the original entry, so it gives no new
   access to a screen.
+- Each line of the menu has an icon. A copy keeps the icon of the original entry. When the original
+  entry has none, the module gives an icon to the copy.
 - The original menu **System Health** also needs the permission `adminSystemInfos`. A user who has
   the permission of the ClamAV screen, but not `adminSystemInfos`, sees the copy only. The same is
   true for the content integrity screen.
@@ -67,7 +69,8 @@ without Maven, use `npm test`.
 
 To add a screen to the menu:
 
-1. Add the key of its administration entry to `CATEGORIES` in that file.
+1. Add the key of its administration entry, and the name of a Moonstone icon, to `CATEGORIES` in that
+   file.
 2. Add the key to the unit tests.
 3. Add a row to the table of this document.
 

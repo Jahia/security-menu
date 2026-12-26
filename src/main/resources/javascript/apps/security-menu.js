@@ -12,24 +12,40 @@
     const ROOT_TARGET = 'administration-server';
 
     // Jahia puts System at 50 and About Jahia at 100.
-    const MENU = {key: 'securityMenu', label: `${NAMESPACE}:menu.security`, position: 60};
+    const MENU = {key: 'securityMenu', label: `${NAMESPACE}:menu.security`, icon: 'Security', position: 60};
 
-    // "entries" holds the keys that the modules give to their administration entries.
+    // "entries" holds the keys that the modules give to their administration entries. An icon is the
+    // name of a Moonstone icon. The copy uses it only when the original entry has no icon.
     const CATEGORIES = [
         {
             key: 'securityMenuAccess',
             label: `${NAMESPACE}:menu.access`,
-            entries: ['bruteForceLoginProtection', 'mfa-extensions-settings', 'jahia-sudo-settings', 'sessionManager']
+            icon: 'Key',
+            entries: [
+                {key: 'bruteForceLoginProtection', icon: 'Password'},
+                {key: 'mfa-extensions-settings', icon: 'Setting'},
+                {key: 'jahia-sudo-settings', icon: 'Lock'},
+                {key: 'sessionManager', icon: 'Group'}
+            ]
         },
         {
             key: 'securityMenuAlerts',
             label: `${NAMESPACE}:menu.alerts`,
-            entries: ['rootLoginNotification', 'jcrAccountCreationNotification']
+            icon: 'Notifications',
+            entries: [
+                {key: 'rootLoginNotification', icon: 'Crown'},
+                {key: 'jcrAccountCreationNotification', icon: 'AddPerson'}
+            ]
         },
         {
             key: 'securityMenuProtection',
             label: `${NAMESPACE}:menu.protection`,
-            entries: ['clamavFilter', 'content-integrity', 'securityUpdates']
+            icon: 'Check',
+            entries: [
+                {key: 'clamavFilter', icon: 'Bug'},
+                {key: 'content-integrity', icon: 'Task'},
+                {key: 'securityUpdates', icon: 'Reload'}
+            ]
         }
     ];
 
@@ -39,32 +55,35 @@
 
     const target = (parents, position) => `${[ROOT_TARGET, ...parents].join('-')}:${position}`;
 
-    const addGroup = (registry, {key, label}, targets, options = {}) =>
-        registry.add('adminRoute', key, {...options, targets, label, isSelectable: false});
+    const addGroup = ({registry, toIcon}, {key, label, icon}, targets) =>
+        registry.add('adminRoute', key, {targets, label, icon: toIcon(icon), isSelectable: false});
 
     // A copy has its own key, so it has its own address, and the menu highlights the right entry. The
     // key has no "/": Jahia opens the last visited screen again only for an address in two parts.
-    const addCopy = (registry, original, categoryKey, position) => {
-        const {type, key, targets, ...definition} = original;
-        registry.add(type, `security-${key}`, {...definition, targets: [target([categoryKey], position)]});
+    const addCopy = ({registry, toIcon}, {original, icon}, targets) => {
+        const {type, key, ...definition} = original;
+        registry.add(type, `security-${key}`, {...definition, icon: definition.icon || toIcon(icon), targets});
     };
 
     const addMenu = ({uiExtender: {registry}, moonstone}) => {
+        const shell = {registry, toIcon: name => moonstone.toIconComponent(name)};
         const categories = CATEGORIES
             .map(category => ({
                 ...category,
-                originals: category.entries.map(key => registry.get('adminRoute', key)).filter(Boolean)
+                sources: category.entries
+                    .map(({key, icon}) => ({original: registry.get('adminRoute', key), icon}))
+                    .filter(({original}) => original)
             }))
-            .filter(({originals}) => originals.length > 0);
+            .filter(({sources}) => sources.length > 0);
 
         if (categories.length === 0) {
             return;
         }
 
-        addGroup(registry, MENU, [target([], MENU.position)], {icon: moonstone.toIconComponent('Security')});
+        addGroup(shell, MENU, [target([], MENU.position)]);
         categories.forEach((category, index) => {
-            addGroup(registry, category, [target([MENU.key], index + 1)]);
-            category.originals.forEach((original, position) => addCopy(registry, original, category.key, position + 1));
+            addGroup(shell, category, [target([MENU.key], index + 1)]);
+            category.sources.forEach((source, position) => addCopy(shell, source, [target([category.key], position + 1)]));
         });
     };
 

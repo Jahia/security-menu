@@ -157,6 +157,24 @@ test('keeps the screen, the label and the permission of the original in the copy
     assert.equal(copy.isSelectable, true);
 });
 
+test('gives an icon that both versions of the shell have to each line of the menu', async () => {
+    // Moonstone shows a broken image, and reports no error, for a name that it does not have.
+    const known = ['AddPerson', 'Bug', 'Check', 'Crown', 'Group', 'Key', 'Lock', 'Notifications', 'Password', 'Reload', 'Security', 'Setting', 'Task'];
+    await startWith(Object.keys(SOURCES));
+
+    const lines = [...registry.entries.values()].filter(entry => /^security(-|Menu)/.test(entry.key) && entry.type === 'adminRoute');
+    assert.equal(lines.length, 13);
+    lines.forEach(line => assert.ok(known.includes(line.icon?.replace('icon:', '')), `${line.key}: ${line.icon}`));
+    assert.equal(new Set(lines.map(line => line.icon)).size, 13);
+});
+
+test('keeps the icon of the original when it has one', async () => {
+    registry.add('adminRoute', 'clamavFilter', {targets: [SOURCES.clamavFilter], label: 'l', icon: 'own icon', render: () => null});
+    await startWith([]);
+
+    assert.equal(registry.get('adminRoute', 'security-clamavFilter').icon, 'own icon');
+});
+
 test('does not change the original entry', async () => {
     addSource('clamavFilter');
     const before = structuredClone({...registry.get('adminRoute', 'clamavFilter'), render: null});
