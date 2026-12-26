@@ -50,7 +50,8 @@ const SOURCES = {
     jcrAccountCreationNotification: 'administration-server-configuration:21',
     clamavFilter: 'administration-server-systemHealth:10',
     'content-integrity': 'administration-server-systemHealth:999',
-    securityUpdates: 'administration-server-systemComponents:20'
+    securityUpdates: 'administration-server-systemComponents:20',
+    hardeningReport: 'administration-server-configuration:30'
 };
 
 let registry;
@@ -133,7 +134,7 @@ test('adds the Security entry between System and About Jahia', async () => {
     assert.equal(menu.icon, 'icon:Security');
 });
 
-test('groups the nine entries in three categories', async () => {
+test('groups the entries in three categories', async () => {
     await startWith(Object.keys(SOURCES));
 
     assert.deepEqual(registry.keysUnder('administration-server-securityMenu'),
@@ -143,7 +144,7 @@ test('groups the nine entries in three categories', async () => {
     assert.deepEqual(registry.keysUnder('administration-server-securityMenuAlerts'),
         ['security-rootLoginNotification', 'security-jcrAccountCreationNotification']);
     assert.deepEqual(registry.keysUnder('administration-server-securityMenuProtection'),
-        ['security-clamavFilter', 'security-content-integrity', 'security-securityUpdates']);
+        ['security-clamavFilter', 'security-content-integrity', 'security-securityUpdates', 'security-hardeningReport']);
 });
 
 test('keeps the screen, the label and the permission of the original in the copy', async () => {
@@ -159,13 +160,13 @@ test('keeps the screen, the label and the permission of the original in the copy
 
 test('gives an icon that both versions of the shell have to each line of the menu', async () => {
     // Moonstone shows a broken image, and reports no error, for a name that it does not have.
-    const known = ['AddPerson', 'Bug', 'Check', 'Crown', 'Group', 'Key', 'Lock', 'Notifications', 'Password', 'Reload', 'Security', 'Setting', 'Task'];
+    const known = ['AddPerson', 'Bug', 'Check', 'Crown', 'Group', 'Key', 'Lock', 'Notifications', 'Password', 'Reload', 'Report', 'Security', 'Setting', 'Task'];
     await startWith(Object.keys(SOURCES));
 
     const lines = [...registry.entries.values()].filter(entry => /^security(-|Menu)/.test(entry.key) && entry.type === 'adminRoute');
-    assert.equal(lines.length, 13);
+    assert.equal(lines.length, 14);
     lines.forEach(line => assert.ok(known.includes(line.icon?.replace('icon:', '')), `${line.key}: ${line.icon}`));
-    assert.equal(new Set(lines.map(line => line.icon)).size, 13);
+    assert.equal(new Set(lines.map(line => line.icon)).size, 14);
 });
 
 test('keeps the icon of the original when it has one', async () => {
@@ -202,7 +203,7 @@ test('uses an address in two parts, so that Jahia can open the last screen again
     await startWith(Object.keys(SOURCES));
 
     const copies = [...registry.entries.values()].filter(entry => entry.key.startsWith('security-') && entry.type === 'adminRoute');
-    assert.equal(copies.length, 9);
+    assert.equal(copies.length, Object.keys(SOURCES).length);
     copies.forEach(copy => assert.ok(!copy.key.includes('/'), copy.key));
 });
 

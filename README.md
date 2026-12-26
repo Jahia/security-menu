@@ -22,6 +22,7 @@ The entry is under **Administration** > **Server** > **Security**, between **Sys
 | Protection and updates | `clamav-filter` | System Health |
 | Protection and updates | `content-integrity` | System Health |
 | Protection and updates | `security-updates` | System Components |
+| Protection and updates | `hardening-report`, from its first version with a screen | Configuration |
 
 - The menu shows the installed modules only. A category with no installed module does not appear, and
   the entry **Security** does not appear when none of these modules is installed.

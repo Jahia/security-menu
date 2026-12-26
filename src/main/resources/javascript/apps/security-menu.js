@@ -44,7 +44,8 @@
             entries: [
                 {key: 'clamavFilter', icon: 'Bug'},
                 {key: 'content-integrity', icon: 'Task'},
-                {key: 'securityUpdates', icon: 'Reload'}
+                {key: 'securityUpdates', icon: 'Reload'},
+                {key: 'hardeningReport', icon: 'Report'}
             ]
         }
     ];
