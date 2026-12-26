@@ -17,8 +17,9 @@ The entry is under **Administration** > **Server** > **Security**, between **Sys
 | Access | `mfa-factors-extensions` | Configuration |
 | Access | `jahia-sudo` | Users and Roles |
 | Access | `jahia-session-manager` | Users and Roles |
-| Alerts | `root-login-notification` | Configuration |
-| Alerts | `jcr-account-creation-notification` | Configuration |
+| Alerts and logs | `root-login-notification` | Configuration |
+| Alerts and logs | `jcr-account-creation-notification` | Configuration |
+| Alerts and logs | `security-event-log`, from its first version with a screen | Configuration |
 | Protection and updates | `clamav-filter` | System Health |
 | Protection and updates | `content-integrity` | System Health |
 | Protection and updates | `security-updates` | System Components |

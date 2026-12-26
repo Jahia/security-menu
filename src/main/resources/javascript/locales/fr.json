@@ -2,7 +2,7 @@
   "menu": {
     "security": "Sécurité",
     "access": "Accès",
-    "alerts": "Alertes",
+    "alerts": "Alertes et journaux",
     "protection": "Protection et mises à jour"
   }
 }

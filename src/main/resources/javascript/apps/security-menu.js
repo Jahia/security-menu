@@ -34,7 +34,8 @@
             icon: 'Notifications',
             entries: [
                 {key: 'rootLoginNotification', icon: 'Crown'},
-                {key: 'jcrAccountCreationNotification', icon: 'AddPerson'}
+                {key: 'jcrAccountCreationNotification', icon: 'AddPerson'},
+                {key: 'securityEventLog', icon: 'FileText'}
             ]
         },
         {

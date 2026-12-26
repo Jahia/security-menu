@@ -51,7 +51,8 @@ const SOURCES = {
     clamavFilter: 'administration-server-systemHealth:10',
     'content-integrity': 'administration-server-systemHealth:999',
     securityUpdates: 'administration-server-systemComponents:20',
-    hardeningReport: 'administration-server-configuration:30'
+    hardeningReport: 'administration-server-configuration:30',
+    securityEventLog: 'administration-server-configuration:10'
 };
 
 let registry;
@@ -142,7 +143,7 @@ test('groups the entries in three categories', async () => {
     assert.deepEqual(registry.keysUnder('administration-server-securityMenuAccess'),
         ['security-bruteForceLoginProtection', 'security-mfa-extensions-settings', 'security-jahia-sudo-settings', 'security-sessionManager']);
     assert.deepEqual(registry.keysUnder('administration-server-securityMenuAlerts'),
-        ['security-rootLoginNotification', 'security-jcrAccountCreationNotification']);
+        ['security-rootLoginNotification', 'security-jcrAccountCreationNotification', 'security-securityEventLog']);
     assert.deepEqual(registry.keysUnder('administration-server-securityMenuProtection'),
         ['security-clamavFilter', 'security-content-integrity', 'security-securityUpdates', 'security-hardeningReport']);
 });
@@ -160,13 +161,13 @@ test('keeps the screen, the label and the permission of the original in the copy
 
 test('gives an icon that both versions of the shell have to each line of the menu', async () => {
     // Moonstone shows a broken image, and reports no error, for a name that it does not have.
-    const known = ['AddPerson', 'Bug', 'Check', 'Crown', 'Group', 'Key', 'Lock', 'Notifications', 'Password', 'Reload', 'Report', 'Security', 'Setting', 'Task'];
+    const known = ['AddPerson', 'Bug', 'Check', 'Crown', 'FileText', 'Group', 'Key', 'Lock', 'Notifications', 'Password', 'Reload', 'Report', 'Security', 'Setting', 'Task'];
     await startWith(Object.keys(SOURCES));
 
     const lines = [...registry.entries.values()].filter(entry => /^security(-|Menu)/.test(entry.key) && entry.type === 'adminRoute');
-    assert.equal(lines.length, 14);
+    assert.equal(lines.length, 15);
     lines.forEach(line => assert.ok(known.includes(line.icon?.replace('icon:', '')), `${line.key}: ${line.icon}`));
-    assert.equal(new Set(lines.map(line => line.icon)).size, 14);
+    assert.equal(new Set(lines.map(line => line.icon)).size, 15);
 });
 
 test('keeps the icon of the original when it has one', async () => {
