@@ -33,8 +33,8 @@
         }
     ];
 
-    // The modules add their entries at 50 and at 99, and the copies need them. The shell sorts these
-    // numbers as text, so 100 would run before 99. The value 99.9 comes last in both orders.
+    // The modules add their entries at 50, 60 and 99, and the copies need them. The shell sorts these
+    // numbers as text, so 100 would run before 99. The value 99.9 comes after 99 in both orders.
     const START = 'jahiaApp-init:99.9';
 
     const target = (parents, position) => `${[ROOT_TARGET, ...parents].join('-')}:${position}`;

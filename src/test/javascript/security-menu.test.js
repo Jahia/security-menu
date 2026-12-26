@@ -103,10 +103,25 @@ test('starts after the modules that register their entries at 50, 80 and 99', as
     assert.ok(own > 99);
 });
 
-test('loads its labels before it adds the menu', async () => {
-    await startWith(['sessionManager']);
+test('waits for its labels before it adds the menu', async () => {
+    addSource('sessionManager');
+    const callback = await loadModule();
+    let finishLoading;
+    global.window.jahia.i18n.loadNamespaces = name => {
+        namespaces.push(name);
+        return new Promise(resolve => {
+            finishLoading = resolve;
+        });
+    };
 
+    const started = callback.callback();
+    await new Promise(setImmediate);
     assert.deepEqual(namespaces, ['security-menu']);
+    assert.equal(registry.get('adminRoute', 'securityMenu'), undefined);
+
+    finishLoading();
+    await started;
+    assert.ok(registry.get('adminRoute', 'securityMenu'));
 });
 
 test('adds the Security entry between System and About Jahia', async () => {

@@ -25,8 +25,11 @@ The entry is under **Administration** > **Server** > **Security**, between **Sys
 
 - The menu shows the installed modules only. A category with no installed module does not appear, and
   the entry **Security** does not appear when none of these modules is installed.
-- A copy keeps the label, the screen and the permission of the original entry. A user sees a copy
-  only when the user can see the original entry.
+- A copy keeps the label, the screen and the permission of the original entry, so it gives no new
+  access to a screen.
+- The original menu **System Health** also needs the permission `adminSystemInfos`. A user who has
+  the permission of the ClamAV screen, but not `adminSystemInfos`, sees the copy only. The same is
+  true for the content integrity screen.
 - The names of the menu and of its categories are in English and in French.
 
 ## Install
