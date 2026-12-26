@@ -60,7 +60,10 @@ describe('Security menu: content', {testIsolation: false}, () => {
     });
 
     it('opens the same screen from the copy and from the original', () => {
-        entries.flatMap(entry => [entry.key, copyOf(entry)].map(key => ({key, heading: entry.heading}))).forEach(({key, heading}) => {
+        // Every original, then every copy: the previous screen never has the heading of the next one.
+        const originals = entries.map(({key, heading}) => ({key, heading}));
+        const copies = entries.map(entry => ({key: copyOf(entry), heading: entry.heading}));
+        [...originals, ...copies].forEach(({key, heading}) => {
             line(key).click();
             cy.location('pathname').should('eq', `/jahia/administration/${key}`);
             line(key).should('have.attr', 'aria-selected', 'true');

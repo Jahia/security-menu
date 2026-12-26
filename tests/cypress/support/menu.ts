@@ -73,7 +73,9 @@ export const SOURCE_MODULES = [
 export const expectedCategories = (): Cypress.Chainable<Category[]> => getStartedModulesVersion()
     .then((modules: Array<{id: string, version: string}>) => {
         const started = modules.map(({id}) => id);
-        const hasOldShell = modules.some(({id, version}) => id === 'app-shell' && version.startsWith('3.'));
+        const hasOldShell = Cypress.env('MANIFEST') === 'provisioning-manifest-old-shell.yml';
+        const shell = modules.filter(({id}) => id === 'app-shell').map(({version}) => version.split('.')[0]);
+        expect(shell, 'major version of app-shell').to.deep.equal([hasOldShell ? '3' : '4']);
         const expected = SOURCE_MODULES.filter(id => !(hasOldShell && id === 'jahia-session-manager'));
         expect(started, 'started modules').to.include.members([...expected, 'security-menu']);
         return cy.wrap(CATEGORIES.map(category => ({

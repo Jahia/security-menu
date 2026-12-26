@@ -38,5 +38,7 @@ export default defineConfig({
         excludeSpecPattern: '*.ignore.ts',
         baseUrl: 'http://localhost:8080'
     },
-    env: {}
+    env: {
+        MANIFEST: process.env.MANIFEST
+    }
 });

@@ -16,12 +16,14 @@ fi
 export JAHIA_LICENSE
 
 echo "Jahia ${JAHIA_IMAGE}, manifest ${MANIFEST}"
-docker compose up -d --renew-anon-volumes jahia
+# A new container each time: an old one would still have the modules of the previous run.
+docker compose up -d --force-recreate --renew-anon-volumes jahia
 if [[ "${1:-}" != "notests" ]]; then
   result=0
   docker compose up --no-deps --exit-code-from cypress cypress || result=$?
-  # The report replaces the one of the previous run. Screenshots of an older failure can stay.
+  # Without the files of the previous run, a missing report cannot go unseen.
   mkdir -p results
+  find results -type f -delete
   docker compose cp cypress:/home/jahians/results/. results/
   exit "${result}"
 fi

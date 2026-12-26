@@ -51,7 +51,7 @@ describe('Security menu: users', () => {
         line(MENU_KEY).should('contain.text', 'Sécurité');
         titlesUnder(MENU_KEY).should('deep.equal', ['Accès', 'Alertes et journaux', 'Protection et mises à jour']);
 
-        // The order follows the French titles. ClamAV Filter has no French title.
+        // ClamAV Filter has no French title.
         openLine('securityMenuProtection');
         titlesUnder('securityMenuProtection')
             .should('deep.equal', ['ClamAV Filter', 'Intégrité du contenu', 'Mises à jour de sécurité']);

@@ -3,8 +3,10 @@
 # set before the call, the file .env, the file .env.example, the defaults below. Git ignores .env.
 # A line of these files is KEY=value, without quotes. The password serves for these tests only.
 load_settings() {
-  local key value
-  while IFS='=' read -r key value || [[ -n "${key}" ]]; do
+  local line key value
+  while IFS= read -r line || [[ -n "${line}" ]]; do
+    key="${line%%=*}"
+    value="${line#*=}"
     if [[ "${key}" =~ ^[A-Z][A-Z0-9_]*$ && -z "${!key+set}" ]]; then
       export "${key}=${value}"
     fi

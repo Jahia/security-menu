@@ -12,5 +12,6 @@ fi
 
 result=0
 NO_COLOR=1 yarn e2e:ci || result=$?
-yarn report:merge && yarn report:html
+yarn report:merge
+yarn report:html
 exit "${result}"
