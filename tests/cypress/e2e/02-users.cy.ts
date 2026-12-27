@@ -53,8 +53,8 @@ describe('Security menu: users', () => {
 
         // ClamAV Filter has no French title.
         openLine('securityMenuProtection');
-        const report = hasOldShell() ? [] : ['Rapport de durcissement'];
+        const newShellTitles = hasOldShell() ? [] : ['Mises à jour de sécurité', 'Rapport de durcissement'];
         titlesUnder('securityMenuProtection')
-            .should('deep.equal', ['ClamAV Filter', 'Intégrité du contenu', 'Mises à jour de sécurité', ...report]);
+            .should('deep.equal', ['ClamAV Filter', 'Intégrité du contenu', ...newShellTitles]);
     });
 });

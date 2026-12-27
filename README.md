@@ -107,8 +107,8 @@ module, because the image contains both.
 or write it in the file `tests/.env`:
 
 - `MANIFEST=provisioning-manifest-old-shell.yml` keeps `app-shell` 3.4.1, which Jahia 8.2.3.12
-  ships. `jahia-session-manager` and `hardening-report` do not start with that version, so the suite
-  does not expect their entries.
+  ships. `jahia-session-manager`, `hardening-report` and `security-updates` do not start with that
+  version, so the suite does not expect their entries.
 - `JAHIA_IMAGE` gives another version of Jahia.
 - `JAHIA_HOST_PORT` and `JAHIA_DEBUG_HOST_PORT` give other ports.
 

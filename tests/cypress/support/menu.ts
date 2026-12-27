@@ -18,6 +18,7 @@ export interface Category {
 export const MENU_KEY = 'securityMenu';
 export const SESSION_MANAGER: Entry = {key: 'sessionManager', title: 'Sessions', originalTarget: 'usersAndRoles:99', heading: 'Sessions'};
 export const HARDENING_REPORT: Entry = {key: 'hardeningReport', title: 'Hardening report', originalTarget: 'configuration:30', heading: 'Hardening report'};
+export const SECURITY_UPDATES: Entry = {key: 'securityUpdates', title: 'Security updates', originalTarget: 'systemComponents:20', heading: 'Security updates'};
 
 /** The menu in English, in the order that the page shows. */
 export const CATEGORIES: Category[] = [
@@ -46,7 +47,7 @@ export const CATEGORIES: Category[] = [
             {key: 'clamavFilter', title: 'ClamAV Filter', originalTarget: 'systemHealth:10', heading: 'ClamAV Antivirus Settings'},
             {key: 'content-integrity', title: 'Content Integrity', originalTarget: 'systemHealth:999', heading: 'Content Integrity'},
             HARDENING_REPORT,
-            {key: 'securityUpdates', title: 'Security updates', originalTarget: 'systemComponents:20', heading: 'Security updates'}
+            SECURITY_UPDATES
         ]
     }
 ];
@@ -70,8 +71,8 @@ export const SOURCE_MODULES = [
 ];
 
 /** These modules need app-shell 4.1: they do not start with an older shell. */
-const NEW_SHELL_MODULES = ['hardening-report', 'jahia-session-manager'];
-const NEW_SHELL_ENTRIES = [HARDENING_REPORT, SESSION_MANAGER];
+const NEW_SHELL_MODULES = ['hardening-report', 'jahia-session-manager', 'security-updates'];
+const NEW_SHELL_ENTRIES = [HARDENING_REPORT, SESSION_MANAGER, SECURITY_UPDATES];
 
 export const hasOldShell = (): boolean => Cypress.env('MANIFEST') === 'provisioning-manifest-old-shell.yml';
 
