@@ -1,3 +1,4 @@
-# The same modules with the app-shell that the Jahia image ships. jahia-session-manager does not start.
+# The same modules with the app-shell that the Jahia image ships. jahia-session-manager and
+# hardening-report do not start.
 - addMavenRepository: 'https://devtools.jahia.com/nexus/content/groups/public/@id=Public'
 - include: 'modules.yml'

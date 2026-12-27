@@ -23,7 +23,7 @@ The entry is under **Administration** > **Server** > **Security**, between **Sys
 | Protection and updates | `clamav-filter` | System Health |
 | Protection and updates | `content-integrity` | System Health |
 | Protection and updates | `security-updates` | System Components |
-| Protection and updates | `hardening-report`, from its first version with a screen | Configuration |
+| Protection and updates | `hardening-report`, from version 0.2.0 | Configuration |
 
 - The menu shows the installed modules only. A category with no installed module does not appear, and
   the entry **Security** does not appear when none of these modules is installed.
@@ -107,8 +107,8 @@ module, because the image contains both.
 or write it in the file `tests/.env`:
 
 - `MANIFEST=provisioning-manifest-old-shell.yml` keeps `app-shell` 3.4.1, which Jahia 8.2.3.12
-  ships. `jahia-session-manager` does not start with that version, so the suite does not expect its
-  entry.
+  ships. `jahia-session-manager` and `hardening-report` do not start with that version, so the suite
+  does not expect their entries.
 - `JAHIA_IMAGE` gives another version of Jahia.
 - `JAHIA_HOST_PORT` and `JAHIA_DEBUG_HOST_PORT` give other ports.
 

@@ -1,5 +1,5 @@
 import {deleteUser} from '@jahia/cypress';
-import {line, MENU_KEY, newPassword, openAdministration, openLine, recreateUser, titlesUnder} from '../support/menu';
+import {hasOldShell, line, MENU_KEY, newPassword, openAdministration, openLine, recreateUser, titlesUnder} from '../support/menu';
 
 /** What the menu shows to users with fewer permissions than `root`, and in another language. */
 describe('Security menu: users', () => {
@@ -53,7 +53,8 @@ describe('Security menu: users', () => {
 
         // ClamAV Filter has no French title.
         openLine('securityMenuProtection');
+        const report = hasOldShell() ? [] : ['Rapport de durcissement'];
         titlesUnder('securityMenuProtection')
-            .should('deep.equal', ['ClamAV Filter', 'Intégrité du contenu', 'Mises à jour de sécurité']);
+            .should('deep.equal', ['ClamAV Filter', 'Intégrité du contenu', 'Mises à jour de sécurité', ...report]);
     });
 });

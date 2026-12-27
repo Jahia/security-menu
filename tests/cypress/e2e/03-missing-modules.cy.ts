@@ -1,4 +1,4 @@
-import {line, MENU_KEY, openAdministration, openLine, titlesUnder} from '../support/menu';
+import {hasOldShell, line, MENU_KEY, openAdministration, openLine, titlesUnder} from '../support/menu';
 
 /** The menu when some of the modules do not run. */
 describe('Security menu: missing modules', () => {
@@ -26,6 +26,7 @@ describe('Security menu: missing modules', () => {
         titlesUnder(MENU_KEY).should('deep.equal', ['Access', 'Protection and updates']);
         line('securityMenuAlerts').should('not.exist');
         openLine('securityMenuProtection');
-        titlesUnder('securityMenuProtection').should('deep.equal', ['ClamAV Filter', 'Content Integrity']);
+        const report = hasOldShell() ? [] : ['Hardening report'];
+        titlesUnder('securityMenuProtection').should('deep.equal', ['ClamAV Filter', 'Content Integrity', ...report]);
     });
 });
