@@ -13,11 +13,13 @@ def HOST = "127.0.0.1"
 def PORT = 3310
 // Built from two halves: each test manifest uploads this script, and clamav-filter scans it. A
 // literal marker would make the stub flag its own source and refuse the call.
-def EICAR_MARKER = ("EICAR-STANDARD-" + "ANTIVIRUS-TEST-FILE").getBytes(StandardCharsets.US_ASCII)
+def EICAR_MARKER = "EICAR-STANDARD-" + "ANTIVIRUS-TEST-FILE"
 def logger = org.slf4j.LoggerFactory.getLogger("clamav-stub.groovy")
 
-def contains = { byte[] data, int length, byte[] marker ->
-    (0..(length - marker.length)).any { int i -> (0..<marker.length).every { int j -> data[i + j] == marker[j] } }
+// A search with closures takes 28 seconds for the 33 MB of the package, and clamav-filter waits 20
+// seconds only. ISO-8859-1 gives one character for each byte.
+def contains = { byte[] data, String marker ->
+    new String(data, StandardCharsets.ISO_8859_1).contains(marker)
 }
 
 def readCommand = { InputStream input ->
@@ -50,8 +52,7 @@ def serve = { Socket socket ->
             reply = "PONG"
         } else if (command == "zINSTREAM" || command == "nINSTREAM") {
             byte[] data = readStream(input)
-            reply = data.length >= EICAR_MARKER.length && contains(data, data.length, EICAR_MARKER) ?
-                    "stream: Eicar-Test-Signature FOUND" : "stream: OK"
+            reply = contains(data, EICAR_MARKER) ? "stream: Eicar-Test-Signature FOUND" : "stream: OK"
         } else {
             reply = "UNKNOWN COMMAND"
         }
