@@ -19,7 +19,7 @@ The entry is under **Administration** > **Server** > **Security**, between **Sys
 | Access | `jahia-session-manager` | Users and Roles |
 | Alerts and logs | `root-login-notification` | Configuration |
 | Alerts and logs | `jcr-account-creation-notification` | Configuration |
-| Alerts and logs | `security-event-log`, from its first version with a screen | Configuration |
+| Alerts and logs | `security-event-log`, from version 2.0.1 | Configuration |
 | Protection and updates | `clamav-filter` | System Health |
 | Protection and updates | `content-integrity` | System Health |
 | Protection and updates | `security-updates` | System Components |
@@ -107,8 +107,8 @@ module, because the image contains both.
 or write it in the file `tests/.env`:
 
 - `MANIFEST=provisioning-manifest-old-shell.yml` keeps `app-shell` 3.4.1, which Jahia 8.2.3.12
-  ships. `jahia-session-manager`, `hardening-report` and `security-updates` do not start with that
-  version, so the suite does not expect their entries.
+  ships. `jahia-session-manager`, `security-event-log`, `hardening-report` and `security-updates` do
+  not start with that version, so the suite does not expect their entries.
 - `JAHIA_IMAGE` gives another version of Jahia.
 - `JAHIA_HOST_PORT` and `JAHIA_DEBUG_HOST_PORT` give other ports.
 

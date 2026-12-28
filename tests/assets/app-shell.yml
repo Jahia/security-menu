@@ -1,4 +1,4 @@
-# jahia-session-manager, hardening-report and security-updates need app-shell 4.1. Jahia 8.2.3.12
-# ships app-shell 3.4.1.
+# jahia-session-manager, security-event-log, hardening-report and security-updates need
+# app-shell 4.1. Jahia 8.2.3.12 ships app-shell 3.4.1.
 - installOrUpgradeBundle: 'mvn:org.jahia.modules/app-shell/4.1.0'
   autoStart: true

@@ -18,6 +18,7 @@ export interface Category {
 export const MENU_KEY = 'securityMenu';
 export const SESSION_MANAGER: Entry = {key: 'sessionManager', title: 'Sessions', originalTarget: 'usersAndRoles:99', heading: 'Sessions'};
 export const HARDENING_REPORT: Entry = {key: 'hardeningReport', title: 'Hardening report', originalTarget: 'configuration:30', heading: 'Hardening report'};
+export const SECURITY_EVENT_LOG: Entry = {key: 'securityEventLog', title: 'Security event log', originalTarget: 'configuration:10', heading: 'Security event log'};
 export const SECURITY_UPDATES: Entry = {key: 'securityUpdates', title: 'Security updates', originalTarget: 'systemComponents:20', heading: 'Security updates'};
 
 /** The menu in English, in the order that the page shows. */
@@ -37,7 +38,8 @@ export const CATEGORIES: Category[] = [
         title: 'Alerts and logs',
         entries: [
             {key: 'jcrAccountCreationNotification', title: 'JCR Account Creation Notification', originalTarget: 'configuration:21', heading: 'JCR Account Creation Notification Settings'},
-            {key: 'rootLoginNotification', title: 'Root Login Notification', originalTarget: 'configuration:20', heading: 'Root Login Notification Settings'}
+            {key: 'rootLoginNotification', title: 'Root Login Notification', originalTarget: 'configuration:20', heading: 'Root Login Notification Settings'},
+            SECURITY_EVENT_LOG
         ]
     },
     {
@@ -67,12 +69,13 @@ export const SOURCE_MODULES = [
     'jcr-account-creation-notification',
     'mfa-factors-extensions',
     'root-login-notification',
+    'security-event-log',
     'security-updates'
 ];
 
 /** These modules need app-shell 4.1: they do not start with an older shell. */
-const NEW_SHELL_MODULES = ['hardening-report', 'jahia-session-manager', 'security-updates'];
-const NEW_SHELL_ENTRIES = [HARDENING_REPORT, SESSION_MANAGER, SECURITY_UPDATES];
+const NEW_SHELL_MODULES = ['hardening-report', 'jahia-session-manager', 'security-event-log', 'security-updates'];
+const NEW_SHELL_ENTRIES = [HARDENING_REPORT, SESSION_MANAGER, SECURITY_EVENT_LOG, SECURITY_UPDATES];
 
 export const hasOldShell = (): boolean => Cypress.env('MANIFEST') === 'provisioning-manifest-old-shell.yml';
 

@@ -1,4 +1,4 @@
 # The same modules with the app-shell that the Jahia image ships. jahia-session-manager,
-# hardening-report and security-updates do not start.
+# security-event-log, hardening-report and security-updates do not start.
 - addMavenRepository: 'https://devtools.jahia.com/nexus/content/groups/public/@id=Public'
 - include: 'modules.yml'
