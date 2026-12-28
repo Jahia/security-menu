@@ -8,7 +8,7 @@
   </parent>
   <groupId>org.jahia.community</groupId>
   <artifactId>security-menu</artifactId>
-  <version>0.1.0</version>
+  <version>0.1.1-SNAPSHOT</version>
   <packaging>bundle</packaging>
   <name>Security menu</name>
   <description>Groups the screens of the security modules under one entry of the Jahia administration.</description>
@@ -16,7 +16,7 @@
     <connection>scm:git:git@github.com:Jahia/security-menu.git</connection>
     <developerConnection>scm:git:git@github.com:Jahia/security-menu.git</developerConnection>
     <url>https://github.com/Jahia/security-menu</url>
-    <tag>0_1_0</tag>
+    <tag>HEAD</tag>
   </scm>
   <properties>
     <jahia-module-type>system</jahia-module-type>
