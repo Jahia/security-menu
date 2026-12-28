@@ -1,4 +1,4 @@
-FROM cypress/base:22.15.1
+FROM cypress/base:26.15.1
 
 RUN corepack enable && adduser --disabled-password --gecos '' jahians
 
